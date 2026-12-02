@@ -383,6 +383,9 @@ impl OutputHandler for LockApp {
         let Some(lock) = self.session_lock.clone() else {
             return;
         };
+        if self.surfaces.iter().any(|entry| entry.output == output) {
+            return;
+        }
 
         let surface = self.compositor_state.create_surface(qh);
         let lock_surface = lock.create_lock_surface(surface, &output, qh);
